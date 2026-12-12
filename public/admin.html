@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Staybook Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d63dc'/%3E%3Cpath d='M14 31 32 17l18 14v17H14z' fill='none' stroke='white' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm">
+
+<section class="login" id="login">
+  <form class="login-card" id="loginForm">
+    <span class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    </span>
+    <h1>Staybook Admin</h1>
+    <p class="mut">Sign in with the <code>ADMIN_KEY</code> you set in Vercel.</p>
+    <label class="f">Admin key
+      <input id="keyIn" type="password" autocomplete="current-password" required autofocus>
+    </label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="btn primary" id="loginBtn">Sign in</button>
+  </form>
+</section>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+      </span>
+      <span>Admin</span>
+    </div>
+    <nav id="nav" aria-label="Admin sections"></nav>
+    <div class="side-foot">
+      <a class="btn sm" href="/" target="_blank" rel="noopener">View site ↗</a>
+      <button class="btn sm" id="signOut" type="button">Sign out</button>
+    </div>
+  </aside>
+  <div class="content" id="view" aria-live="polite"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

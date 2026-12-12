@@ -1,0 +1,42 @@
+/* Polish layer – loads after styles.css, uses the same tokens (light + dark). */
+html { scroll-behavior: smooth; }
+body { font-feature-settings: "ss01"; -webkit-font-smoothing: antialiased; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--brand); color: #fff; padding: 8px 14px; border-radius: 10px; z-index: 100; }
+.skip:focus { left: 8px; }
+
+.top { backdrop-filter: saturate(1.4) blur(14px); background: color-mix(in srgb, var(--card) 82%, transparent); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); }
+
+.hero-strip { background: radial-gradient(1200px 380px at 15% -20%, var(--brand-glow), transparent 60%), linear-gradient(135deg, var(--sky-tint), var(--bg-accent)); border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); padding: clamp(24px, 4vw, 44px); }
+.hero-strip h1 { letter-spacing: -.02em; }
+.trust { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 18px 0 0; padding: 0; }
+.trust li { font-size: .82rem; font-weight: 600; color: var(--brand-d); background: var(--card); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; box-shadow: var(--shadow-sm); }
+
+.card { transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.ph { background: linear-gradient(135deg, var(--sky-tint), color-mix(in srgb, var(--brand-l) 30%, var(--bg-accent))); }
+.card:nth-child(3n+2) .ph { background: linear-gradient(135deg, var(--amber-soft), var(--sky-tint)); }
+.card:nth-child(3n) .ph { background: linear-gradient(135deg, var(--bg-accent), color-mix(in srgb, var(--brand) 22%, var(--sky-tint))); }
+
+#results[aria-busy="true"]::before { content: ""; display: block; height: 220px; border-radius: var(--r); background: linear-gradient(90deg, var(--bg-accent), var(--sky-tint), var(--bg-accent)); background-size: 200% 100%; animation: sb-shimmer 1.2s infinite; grid-column: 1 / -1; }
+@keyframes sb-shimmer { to { background-position: -200% 0; } }
+
+.btn.primary:disabled { opacity: .55; cursor: not-allowed; }
+.btn.primary:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 8px 20px var(--brand-glow); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--brand-glow); outline-offset: 2px; }
+
+.guest-form { display: grid; gap: 10px; margin: 12px 0; }
+.guest-form[hidden] { display: none; }
+.guest-form input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; }
+.ok { background: var(--sky-tint); border: 1px solid var(--brand); border-radius: 14px; padding: 14px; line-height: 1.6; }
+
+.site-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 48px auto 0; max-width: 1200px; padding: 28px 20px 90px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.site-foot p { margin: 4px 0 0; }
+.site-foot strong { color: var(--ink); font-family: "Bricolage Grotesque", sans-serif; font-size: 1.1rem; }
+
+/* Hotel photos (uploaded in /admin) */
+.ph { overflow: hidden; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.ph .tag { z-index: 1; }
+.gallery.g1 { grid-template-columns: 1fr; }
+.gallery.g2 { grid-template-columns: 1fr 1fr; }
+.gallery.g2 .ph:first-child { grid-row: auto; }
