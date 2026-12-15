@@ -1,0 +1,7 @@
+{
+  "name": "staybook",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "dependencies": { "redis": "5.12.1" }
+}
